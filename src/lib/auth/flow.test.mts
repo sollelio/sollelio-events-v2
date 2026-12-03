@@ -149,7 +149,11 @@ describe("parseCredentials", () => {
     assert.equal(!short.ok && short.fieldErrors.password, "passwordTooShort");
     assert.equal(
       parseCredentials(
-        form({ email: "a@example.test", password: "12345678" }),
+        form({
+          email: "a@example.test",
+          password: "12345678",
+          confirmPassword: "12345678",
+        }),
         "sign-up",
       ).ok,
       true,
@@ -160,6 +164,21 @@ describe("parseCredentials", () => {
       "sign-up",
     );
     assert.equal(!long.ok && long.fieldErrors.password, "passwordTooLong");
+  });
+
+  it("requires the sign-up confirmation to match", () => {
+    const mismatch = parseCredentials(
+      form({
+        email: "a@example.test",
+        password: "12345678",
+        confirmPassword: "12345679",
+      }),
+      "sign-up",
+    );
+    assert.equal(
+      !mismatch.ok && mismatch.fieldErrors.confirmPassword,
+      "passwordMismatch",
+    );
   });
 
   it("never returns the password when validation fails", () => {

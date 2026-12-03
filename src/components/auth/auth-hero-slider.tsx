@@ -29,7 +29,9 @@ function Reveal({
     <div
       className={cn(
         "transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] motion-reduce:transition-none",
-        on ? "translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-[0.97] opacity-0",
+        on
+          ? "translate-y-0 scale-100 opacity-100"
+          : "translate-y-6 scale-[0.97] opacity-0",
         className,
       )}
       style={{ transitionDelay: on ? `${delay}ms` : "0ms" }}
@@ -83,8 +85,18 @@ function Row({
   );
 }
 
-function Muted({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <span className={cn("text-xs text-neutral-500", className)}>{children}</span>;
+function Muted({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <span className={cn("text-xs text-neutral-500", className)}>
+      {children}
+    </span>
+  );
 }
 
 function Pill({
@@ -108,12 +120,20 @@ function Pill({
   );
 }
 
-function Avatar({ children, light }: { children: React.ReactNode; light?: boolean }) {
+function Avatar({
+  children,
+  light,
+}: {
+  children: React.ReactNode;
+  light?: boolean;
+}) {
   return (
     <span
       className={cn(
         "grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
-        light ? "bg-neutral-400/70 text-neutral-900" : "bg-neutral-950 text-white",
+        light
+          ? "bg-neutral-400/70 text-neutral-900"
+          : "bg-neutral-950 text-white",
       )}
     >
       {children}
@@ -121,7 +141,13 @@ function Avatar({ children, light }: { children: React.ReactNode; light?: boolea
   );
 }
 
-function Btn({ children, outline }: { children: React.ReactNode; outline?: boolean }) {
+function Btn({
+  children,
+  outline,
+}: {
+  children: React.ReactNode;
+  outline?: boolean;
+}) {
   return (
     <div
       className={cn(
@@ -161,7 +187,7 @@ const SLIDES: Slide[] = [
     stage: (on) => (
       <>
         <Reveal on={on} delay={100} className="w-[88%] self-end">
-          <Card tone="back" className="px-4 pb-12 pt-3">
+          <Card tone="back" className="px-4 pt-3 pb-12">
             <div className="flex items-center justify-between pb-1.5">
               <span className="text-sm font-semibold">Inquiries</span>
               <Pill>3 new</Pill>
@@ -221,7 +247,9 @@ const SLIDES: Slide[] = [
         <Reveal on={on} delay={100} className="w-[92%]">
           <Card>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold">Quote for Amira Khan</span>
+              <span className="text-sm font-semibold">
+                Quote for Amira Khan
+              </span>
               <Pill>v2 · Published</Pill>
             </div>
             <Row divider className="mt-2">
@@ -282,7 +310,9 @@ const SLIDES: Slide[] = [
               </span>
               <div>
                 <div className="text-xs font-semibold">Rosewood Catering</div>
-                <div className="text-[11px] text-neutral-400">Your quote is ready</div>
+                <div className="text-[11px] text-neutral-400">
+                  Your quote is ready
+                </div>
               </div>
             </div>
             <div className="p-4">
@@ -305,14 +335,18 @@ const SLIDES: Slide[] = [
                 <Btn>Accept quote</Btn>
                 <Btn outline>Ask for changes</Btn>
               </div>
-              <Muted className="mt-2 block text-center">No account or password needed</Muted>
+              <Muted className="mt-2 block text-center">
+                No account or password needed
+              </Muted>
             </div>
           </Card>
         </Reveal>
         <Reveal on={on} delay={280} className="-mt-24 w-[62%] self-end">
           <Card tone="back" className="relative z-20">
             <div className="font-semibold">Quick identity check</div>
-            <Muted className="mb-3 mt-0.5 block">Enter the code we sent you.</Muted>
+            <Muted className="mt-0.5 mb-3 block">
+              Enter the code we sent you.
+            </Muted>
             <div className="flex gap-1.5">
               {["4", "8", "1", ""].map((d, i) => (
                 <span
@@ -393,12 +427,20 @@ const SLIDES: Slide[] = [
         <Reveal on={on} delay={100} className="relative z-10 w-[90%]">
           <Card>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold">Wedding · Amira Khan</span>
+              <span className="text-sm font-semibold">
+                Wedding · Amira Khan
+              </span>
               <Muted>14 March</Muted>
             </div>
-            <Muted className="mt-0.5 block">Your conditions for “confirmed”</Muted>
+            <Muted className="mt-0.5 block">
+              Your conditions for “confirmed”
+            </Muted>
             <div className="my-3 grid gap-2.5 border-t border-neutral-300/80 pt-3">
-              {["Quote v2 accepted", "Minimum payment received", "Contract signed"].map((c) => (
+              {[
+                "Quote v2 accepted",
+                "Minimum payment received",
+                "Contract signed",
+              ].map((c) => (
                 <div key={c} className="flex items-center gap-2.5">
                   <Tick />
                   <span>{c}</span>
@@ -406,7 +448,9 @@ const SLIDES: Slide[] = [
               ))}
             </div>
             <Btn>Confirm event</Btn>
-            <Muted className="mt-2 block text-center">Sollelio never confirms on its own.</Muted>
+            <Muted className="mt-2 block text-center">
+              Sollelio never confirms on its own.
+            </Muted>
           </Card>
         </Reveal>
         <Reveal on={on} delay={280} className="-mt-6 w-[84%] self-end">
@@ -480,51 +524,58 @@ export function AuthHeroSlider() {
             "radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255,255,255,0.10), transparent 70%), linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
           backgroundSize: "100% 100%, 56px 56px, 56px 56px",
           maskImage: "linear-gradient(to bottom, black 35%, transparent 80%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 35%, transparent 80%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, black 35%, transparent 80%)",
         }}
       />
 
       {/* Slides live in their own area, so the progress bars never overlap them */}
       <div className="relative min-h-0 flex-1">
-      {SLIDES.map((s, n) => {
-        const on = n === current;
-        return (
-          <div
-            key={s.title}
-            aria-hidden={!on}
-            className={cn(
-              "absolute inset-0 flex flex-col items-center px-8 pb-3 pt-8 transition-opacity duration-700 ease-out motion-reduce:transition-none",
-              on ? "opacity-100" : "pointer-events-none opacity-0",
-            )}
-          >
-            <div className="flex min-h-0 w-full max-w-[340px] flex-1 flex-col justify-center overflow-hidden">
-              <div className="flex origin-center flex-col [@media(max-height:820px)]:scale-[0.86] [@media(max-height:720px)]:scale-[0.72]">
-                {s.stage(on)}
-              </div>
-            </div>
-
-            <Reveal
-              on={on}
-              delay={420}
-              className="flex w-full max-w-[400px] flex-col items-center pt-8 text-center"
+        {SLIDES.map((s, n) => {
+          const on = n === current;
+          return (
+            <div
+              key={s.title}
+              aria-hidden={!on}
+              className={cn(
+                "absolute inset-0 flex flex-col items-center px-8 pt-8 pb-3 transition-opacity duration-700 ease-out motion-reduce:transition-none",
+                on ? "opacity-100" : "pointer-events-none opacity-0",
+              )}
             >
-              <span className="grid size-12 place-items-center rounded-2xl border border-white/20 bg-black shadow-[0_0_30px_rgba(255,255,255,0.12)]">
-                <Image src={symbol} alt="" width={22} height={22} unoptimized />
-              </span>
-              <h2 className="mt-5 text-[26px] font-medium leading-[1.15] text-white xl:text-[28px]">
-                {s.title}
-              </h2>
-              <p className="mt-3 max-w-[340px] text-sm leading-relaxed text-white/55">
-                {s.body}
-              </p>
-            </Reveal>
-          </div>
-        );
-      })}
+              <div className="flex min-h-0 w-full max-w-[340px] flex-1 flex-col justify-center overflow-hidden">
+                <div className="flex origin-center flex-col [@media(max-height:720px)]:scale-[0.72] [@media(max-height:820px)]:scale-[0.86]">
+                  {s.stage(on)}
+                </div>
+              </div>
+
+              <Reveal
+                on={on}
+                delay={420}
+                className="flex w-full max-w-[400px] flex-col items-center pt-8 text-center"
+              >
+                <span className="grid size-12 place-items-center rounded-2xl border border-white/20 bg-black shadow-[0_0_30px_rgba(255,255,255,0.12)]">
+                  <Image
+                    src={symbol}
+                    alt=""
+                    width={22}
+                    height={22}
+                    unoptimized
+                  />
+                </span>
+                <h2 className="mt-5 text-[26px] leading-[1.15] font-medium text-white xl:text-[28px]">
+                  {s.title}
+                </h2>
+                <p className="mt-3 max-w-[340px] text-sm leading-relaxed text-white/55">
+                  {s.body}
+                </p>
+              </Reveal>
+            </div>
+          );
+        })}
       </div>
 
       {/* Progress bars: GPU-friendly scaleX, advance when the fill finishes */}
-      <div className="relative z-10 flex shrink-0 gap-2 px-10 pb-6 pt-3">
+      <div className="relative z-10 flex shrink-0 gap-2 px-10 pt-3 pb-6">
         {SLIDES.map((s, n) => (
           <button
             key={s.title}
@@ -535,7 +586,9 @@ export function AuthHeroSlider() {
             className="h-1 flex-1 overflow-hidden rounded-full bg-white/20 transition-all duration-300 hover:h-1.5 hover:bg-white/30"
           >
             <span
-              key={n === current ? `run-${current}` : `idle-${n}-${n < current}`}
+              key={
+                n === current ? `run-${current}` : `idle-${n}-${n < current}`
+              }
               className="block h-full origin-left rounded-full bg-white"
               style={
                 n === current

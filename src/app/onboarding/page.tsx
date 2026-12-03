@@ -31,10 +31,7 @@ export default async function OnboardingPage() {
 
   const { viewer } = access;
 
-  const [messages, locale] = await Promise.all([
-    getMessages(),
-    getLocale(),
-  ]);
+  const [messages, locale] = await Promise.all([getMessages(), getLocale()]);
 
   const { onboarding, common, appearance } = messages;
 
@@ -64,10 +61,7 @@ export default async function OnboardingPage() {
           pendingLabel={common.signingOut}
         />
 
-        <AppearanceSwitcher
-          copy={appearance}
-          className="mt-1"
-        />
+        <AppearanceSwitcher copy={appearance} className="mt-1" />
       </div>
     </AuthShell>
   );

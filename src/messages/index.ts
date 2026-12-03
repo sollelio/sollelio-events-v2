@@ -1,7 +1,12 @@
 import { cookies } from "next/headers";
 
 import { en } from "./en";
-import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, type Locale } from "./locales";
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  LOCALE_COOKIE,
+  type Locale,
+} from "./locales";
 import { ptPT, type Messages } from "./pt-PT";
 
 const dictionaries: Record<Locale, Messages> = { "pt-PT": ptPT, en };

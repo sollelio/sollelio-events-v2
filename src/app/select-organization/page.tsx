@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ChevronRight } from "lucide-react";
@@ -26,10 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * checks it against the same list before storing the preference.
  */
 export default async function SelectOrganizationPage() {
-  const [locale, messages] = await Promise.all([
-    getLocale(),
-    getMessages(),
-  ]);
+  const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
 
   const { selectOrganization: copy, common } = messages;
 

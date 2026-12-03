@@ -65,7 +65,11 @@ export function parseCredentials(
     if (confirm !== password) fieldErrors.confirmPassword = "passwordMismatch";
   }
 
-  if (fieldErrors.email || fieldErrors.password || fieldErrors.confirmPassword) {
+  if (
+    fieldErrors.email ||
+    fieldErrors.password ||
+    fieldErrors.confirmPassword
+  ) {
     return { ok: false, email, fieldErrors };
   }
   return { ok: true, email, password };

@@ -41,7 +41,7 @@ export function AuthField({
           type={kind === "password" ? (show ? "text" : "password") : kind}
           aria-invalid={error ? true : undefined}
           aria-describedby={errorId}
-          className="h-12 w-full rounded-2xl border border-white/25 bg-black ps-12 pe-12 text-sm text-white outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-white/80 hover:border-white/50 focus-visible:border-white focus-visible:bg-white/[0.03] focus-visible:shadow-[0_0_0_4px_rgba(255,255,255,0.08)] aria-invalid:border-destructive aria-invalid:focus-visible:shadow-[0_0_0_4px_rgba(239,68,68,0.15)]"
+          className="h-12 w-full rounded-2xl border border-white/25 bg-black ps-12 pe-12 text-sm text-white transition-[border-color,box-shadow,background-color] duration-200 outline-none placeholder:text-white/80 hover:border-white/50 focus-visible:border-white focus-visible:bg-white/[0.03] focus-visible:shadow-[0_0_0_4px_rgba(255,255,255,0.08)] aria-invalid:border-destructive aria-invalid:focus-visible:shadow-[0_0_0_4px_rgba(239,68,68,0.15)]"
           {...input}
         />
 

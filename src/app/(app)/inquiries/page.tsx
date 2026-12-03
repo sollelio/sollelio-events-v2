@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Inbox, Plus } from "lucide-react";
@@ -36,10 +35,7 @@ export default async function InquiriesPage({
 }: PageProps<"/inquiries">) {
   const { organization } = await requireActiveOrganization();
 
-  const [locale, messages] = await Promise.all([
-    getLocale(),
-    getMessages(),
-  ]);
+  const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
 
   const { inquiries: copy } = messages;
 

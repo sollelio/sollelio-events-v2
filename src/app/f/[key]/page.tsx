@@ -27,7 +27,7 @@ export default async function PublicFormPage({
         publicKey={key}
         requestId={crypto.randomUUID()}
         token={token}
-        copy={getMessages().publicForm}
+        copy={(await getMessages()).publicForm}
       />
     </PublicShell>
   );

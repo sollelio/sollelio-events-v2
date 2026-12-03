@@ -7,7 +7,12 @@ export const en: Messages = {
     signOut: "Sign out",
     signingOut: "Signing out…",
   },
-  appearance: { legend: "Appearance", light: "Light", dark: "Dark", system: "System" },
+  appearance: {
+    legend: "Appearance",
+    light: "Light",
+    dark: "Dark",
+    system: "System",
+  },
   auth: {
     welcome: "Welcome to Sollelio",
     tagline: "Simplify your bookings. Manage every event with confidence.",
@@ -176,7 +181,8 @@ export const en: Messages = {
   inquiries: {
     metaTitle: "Inquiries",
     title: "Inquiries",
-    description: "Inquiries received from clients, with the original message preserved.",
+    description:
+      "Inquiries received from clients, with the original message preserved.",
     register: "Log inquiry",
     registerFirst: "Log first inquiry",
     sources: {
@@ -259,7 +265,8 @@ export const en: Messages = {
       guestsInvalid: "Enter a whole number between 1 and 100,000.",
     },
     formErrors: {
-      unavailable: "We couldn't save. Try again: the inquiry won't be duplicated.",
+      unavailable:
+        "We couldn't save. Try again: the inquiry won't be duplicated.",
       notAllowed:
         "Your account can't work with inquiries in this organization.",
       invalid: "Check the data and try again.",
@@ -291,7 +298,8 @@ export const en: Messages = {
       closeTitle: "Close inquiry",
       closeReason: "Reason",
       closeReasonPlaceholder: "Select the reason",
-      closeHint: "Closing an inquiry doesn't cancel any event. You can reopen it later.",
+      closeHint:
+        "Closing an inquiry doesn't cancel any event. You can reopen it later.",
       close: "Close inquiry",
       closing: "Closing…",
       reopen: "Reopen inquiry",
@@ -315,7 +323,8 @@ export const en: Messages = {
         "Share a link so clients can send inquiries without signing in. Inquiries arrive here, in the client's own words.",
       enable: "Enable public form",
       enabling: "Enabling…",
-      onBody: "Share this link with clients. Each submission creates an inquiry.",
+      onBody:
+        "Share this link with clients. Each submission creates an inquiry.",
       linkLabel: "Form link",
       copy: "Copy link",
       copied: "Copied",
@@ -323,7 +332,8 @@ export const en: Messages = {
       rotate: "Generate new link",
       rotateHint: "The current link stops working.",
       revoke: "Disable",
-      revokeHint: "No one will be able to send inquiries until you enable it again.",
+      revokeHint:
+        "No one will be able to send inquiries until you enable it again.",
       working: "Working…",
       errors: {
         notAllowed: "Your account can't manage this organization's form.",

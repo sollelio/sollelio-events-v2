@@ -5,10 +5,12 @@ import { PublicShell } from "@/components/public-forms/public-shell";
 import { loadPublicForm } from "@/lib/public-forms/server";
 import { getMessages } from "@/messages";
 
-export const metadata: Metadata = {
-  title: getMessages().publicForm.sent.metaTitle,
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: (await getMessages()).publicForm.sent.metaTitle,
+    robots: { index: false, follow: false },
+  };
+}
 
 /** Confirmation. Echoes nothing that was submitted. */
 export default async function PublicFormSentPage({
@@ -16,7 +18,7 @@ export default async function PublicFormSentPage({
 }: PageProps<"/f/[key]/sent">) {
   const { key } = await params;
   const form = await loadPublicForm(key);
-  const { sent } = getMessages().publicForm;
+  const { sent } = (await getMessages()).publicForm;
 
   return (
     <PublicShell organizationName={form?.organizationName}>

@@ -5,14 +5,14 @@ import { getMessages } from "@/messages";
  * appears only as a quiet footer. Organization branding (logo, colour) is a
  * later setting. Gutters respect the device's safe areas.
  */
-export function PublicShell({
+export async function PublicShell({
   organizationName,
   children,
 }: {
   organizationName?: string;
   children: React.ReactNode;
 }) {
-  const { publicForm } = getMessages();
+  const { publicForm } = await getMessages();
   return (
     <main className="flex min-h-svh flex-col items-center ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:pt-[max(3rem,env(safe-area-inset-top))]">
       <div className="w-full max-w-xl">

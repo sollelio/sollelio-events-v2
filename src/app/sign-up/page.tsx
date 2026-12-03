@@ -26,13 +26,13 @@ export default async function SignUpPage() {
   const { auth } = await getMessages();
 
   return (
-<AuthShell
-  variant="split"
-  title={auth.welcome}
-  description={auth.tagline}
-  tabs={<AuthTabs active="sign-up" labels={auth.tabs} />}
->
-  <SignUpForm copy={auth} />
-</AuthShell>
+    <AuthShell
+      variant="split"
+      title={auth.welcome}
+      description={auth.tagline}
+      tabs={<AuthTabs active="sign-up" labels={auth.tabs} />}
+    >
+      <SignUpForm copy={auth} />
+    </AuthShell>
   );
 }

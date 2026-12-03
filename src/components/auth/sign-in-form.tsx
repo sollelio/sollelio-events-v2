@@ -46,32 +46,37 @@ export function SignInForm({
 
       <input type="hidden" name="next" value={next} />
 
-    <AuthField
-  id="sign-in-email"
-  name="email"
-  kind="email"
-  label={copy.fields.email}
-  placeholder={copy.placeholders.email}
-  autoComplete="username"
-  inputMode="email"
-  autoCapitalize="none"
-  spellCheck={false}
-  required
-  defaultValue={state.email}
-  error={state.fieldErrors?.email && copy.fieldErrors[state.fieldErrors.email]}
-  inputRef={emailRef}
-/>
-<AuthField
-  id="sign-in-password"
-  name="password"
-  kind="password"
-  label={copy.fields.password}
-  placeholder={copy.placeholders.password}
-  autoComplete="current-password"
-  required
-  error={state.fieldErrors?.password && copy.fieldErrors[state.fieldErrors.password]}
-  inputRef={passwordRef}
-/>
+      <AuthField
+        id="sign-in-email"
+        name="email"
+        kind="email"
+        label={copy.fields.email}
+        placeholder={copy.placeholders.email}
+        autoComplete="username"
+        inputMode="email"
+        autoCapitalize="none"
+        spellCheck={false}
+        required
+        defaultValue={state.email}
+        error={
+          state.fieldErrors?.email && copy.fieldErrors[state.fieldErrors.email]
+        }
+        inputRef={emailRef}
+      />
+      <AuthField
+        id="sign-in-password"
+        name="password"
+        kind="password"
+        label={copy.fields.password}
+        placeholder={copy.placeholders.password}
+        autoComplete="current-password"
+        required
+        error={
+          state.fieldErrors?.password &&
+          copy.fieldErrors[state.fieldErrors.password]
+        }
+        inputRef={passwordRef}
+      />
 
       <Button
         type="submit"

@@ -31,6 +31,9 @@ export function AuthTabs({
     } catch {}
     const target = idx(active);
     if ((from === "sign-in" || from === "sign-up") && idx(from) !== target) {
+      // Mount-only read of sessionStorage: the pill must start at the previous
+      // tab before first paint, then slide; deferring this would flash it.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPos(idx(from));
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {

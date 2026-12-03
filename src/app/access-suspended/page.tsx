@@ -8,9 +8,9 @@ import { getViewer } from "@/lib/auth/session";
 import { ACCESS_SUSPENDED_PATH, destinationFor } from "@/lib/auth/viewer";
 import { getMessages } from "@/messages";
 
-export const metadata: Metadata = {
-  title: getMessages().accessSuspended.metaTitle,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getMessages()).accessSuspended.metaTitle };
+}
 
 /**
  * For verified users whose only current memberships are suspended. They are
@@ -24,7 +24,7 @@ export default async function AccessSuspendedPage() {
     redirect(destination);
   }
 
-  const { accessSuspended: copy, common } = getMessages();
+  const { accessSuspended: copy, common } = await getMessages();
 
   return (
     <AuthShell title={copy.title}>

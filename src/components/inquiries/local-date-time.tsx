@@ -1,12 +1,10 @@
-
 "use client";
 
 import { useSyncExternalStore } from "react";
 
 const noSubscription = () => () => {};
 
-const deviceTimeZone = () =>
-  Intl.DateTimeFormat().resolvedOptions().timeZone;
+const deviceTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 const deviceLocale = () => navigator.language;
 

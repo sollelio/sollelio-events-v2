@@ -11,16 +11,16 @@ import { canAccessInquiries } from "@/lib/inquiries/inquiry";
 import { requireActiveOrganization } from "@/lib/organizations/context";
 import { getMessages } from "@/messages";
 
-export const metadata: Metadata = {
-  title: getMessages().inquiries.form.metaTitle,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getMessages()).inquiries.form.metaTitle };
+}
 
 export default async function NewInquiryPage() {
   // Always per request: the idempotency key below must never be prerendered
   // and shared.
   await connection();
   const { organization } = await requireActiveOrganization();
-  const { inquiries: copy } = getMessages();
+  const { inquiries: copy } = await getMessages();
   if (!canAccessInquiries(organization.role)) {
     return <NoInquiryAccess copy={copy} />;
   }

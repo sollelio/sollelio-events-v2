@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthTabs } from "@/components/auth/auth-tabs";
@@ -31,9 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function SignInPage({
-  searchParams,
-}: SignInPageProps) {
+export default async function SignInPage({ searchParams }: SignInPageProps) {
   const viewer = await getViewer();
 
   if (viewer.status === "verified") {
@@ -58,14 +55,13 @@ export default async function SignInPage({
   const auth = messages.auth;
 
   return (
-<AuthShell
-  variant="split"
-  title={auth.welcome}
-  description={auth.tagline}
-  tabs={<AuthTabs active="sign-in" labels={auth.tabs} />}
->
-  <SignInForm next={next} notice={notice} copy={auth} />
-</AuthShell>
-
+    <AuthShell
+      variant="split"
+      title={auth.welcome}
+      description={auth.tagline}
+      tabs={<AuthTabs active="sign-in" labels={auth.tabs} />}
+    >
+      <SignInForm next={next} notice={notice} copy={auth} />
+    </AuthShell>
   );
 }

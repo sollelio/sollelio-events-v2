@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -46,10 +45,7 @@ export default async function InquiryPage({
 }: PageProps<"/inquiries/[inquiryId]">) {
   const { organization, viewer } = await requireActiveOrganization();
 
-  const [locale, messages] = await Promise.all([
-    getLocale(),
-    getMessages(),
-  ]);
+  const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
 
   const { inquiries: copy } = messages;
 
@@ -270,9 +266,7 @@ export default async function InquiryPage({
                         {new Intl.DateTimeFormat(locale, {
                           dateStyle: "long",
                           timeZone: "UTC",
-                        }).format(
-                          eventDateAsUtc(inquiry.requestedEventDate),
-                        )}
+                        }).format(eventDateAsUtc(inquiry.requestedEventDate))}
                       </Detail>
                     ) : null}
 
